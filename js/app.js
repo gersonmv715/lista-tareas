@@ -33,3 +33,22 @@ btnAgregar.addEventListener("click", function() {
     crearTarea(texto);
     campoTarea.value = "";
 });
+
+listaTareas.addEventListener("click", function(event) {
+   const boton = event.target.closest("button");
+
+   if (!boton){
+    return;
+   }
+
+   const tarea = boton.closest("li");
+
+   if (boton.classList.contains("btn-completar")) {
+    tarea.classList.toggle("tarea--completada");
+    boton.disabled = true;
+   }
+   
+   if (boton.classList.contains("btn-eliminar")) {
+    tarea.remove();
+   }
+});
