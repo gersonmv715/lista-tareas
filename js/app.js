@@ -109,6 +109,8 @@ listaTareas.addEventListener("click", function (evento) {
     tarea.remove();
   }
 
-  actualizarResumen();
+actualizarResumen();
 });
 
+
+actualizarResumen();
