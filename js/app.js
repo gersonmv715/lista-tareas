@@ -34,21 +34,81 @@ btnAgregar.addEventListener("click", function() {
     campoTarea.value = "";
 });
 
-listaTareas.addEventListener("click", function(event) {
-   const boton = event.target.closest("button");
+listaTareas.addEventListener("click", function (evento) {
+  const boton = evento.target.closest("button");
 
-   if (!boton){
+  // Si el clic no fue en un botón, no hacemos nada
+  if (!boton) {
     return;
-   }
+  }
 
-   const tarea = boton.closest("li");
+  const tarea = boton.closest("li");
 
-   if (boton.classList.contains("btn-completar")) {
-    tarea.classList.toggle("tarea--completada");
+  if (boton.classList.contains("btn-completar")) {
+    tarea.classList.add("tarea--completada");
     boton.disabled = true;
-   }
-   
-   if (boton.classList.contains("btn-eliminar")) {
+  }
+
+  if (boton.classList.contains("btn-eliminar")) {
     tarea.remove();
-   }
+  }
 });
+
+const contadores = document.querySelector("#contadores");
+const barraProgreso = document.querySelector("#barra-progreso");
+const textoProgreso = document.querySelector("#texto-progreso");
+
+function actualizarResumen() {
+  const total = listaTareas.querySelectorAll(".tarea").length;
+  const completadas = listaTareas.querySelectorAll(".tarea--completada").length;
+  const pendientes = total - completadas;
+
+  let porcentaje = 0;
+  if (total > 0) {
+    porcentaje = Math.round((completadas / total) * 100);
+  }
+
+  contadores.textContent =
+    "Total: " + total +
+    " | Completadas: " + completadas +
+    " | Pendientes: " + pendientes;
+
+  barraProgreso.style.width = porcentaje + "%";
+  textoProgreso.textContent = porcentaje + " % completado";
+}
+
+btnAgregar.addEventListener("click", function () {
+  const texto = campoTarea.value.trim();
+
+  if (texto === "") {
+    mensajeError.textContent = "Escribe una tarea antes de agregar.";
+    return;
+  }
+
+  mensajeError.textContent = "";
+  crearTarea(texto);
+  campoTarea.value = "";
+  actualizarResumen();
+});
+
+listaTareas.addEventListener("click", function (evento) {
+  const boton = evento.target.closest("button");
+
+  if (!boton) {
+    return;
+  }
+
+  const tarea = boton.closest("li");
+
+  if (boton.classList.contains("btn-completar")) {
+    tarea.classList.add("tarea--completada");
+    boton.disabled = true;
+  }
+
+  if (boton.classList.contains("btn-eliminar")) {
+    tarea.remove();
+  }
+
+  actualizarResumen();
+});
+
